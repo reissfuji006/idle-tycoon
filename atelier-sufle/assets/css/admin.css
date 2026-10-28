@@ -1,4 +1,4 @@
-/* Atelier Suflé: login dialog, admin bar and edit mode. Loaded only after a click on "Log in". */
+/* Atelier Suflé: login dialog, admin bar and edit mode. Loaded only after a click on "Admin" (footer) or with an admin session. */
 
 /* Dialog */
 .adm-dialog { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); padding: 28px 26px 24px; width: min(420px, calc(100vw - 32px)); box-shadow: 0 30px 60px -30px rgba(37, 50, 74, .6); }
@@ -25,7 +25,7 @@
 .adm-history small { display: block; color: var(--muted); font-size: .8rem; }
 
 /* Signed-in header button */
-.login-btn.signed-in { border-color: var(--slate); }
+.foot-admin.signed-in { color: var(--orange-text); }
 
 /* Admin bar */
 body.adm-on { padding-bottom: 76px; }

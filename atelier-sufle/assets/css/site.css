@@ -270,14 +270,12 @@ figcaption { font-size: .86rem; color: var(--muted); margin-top: 10px; }
 .foot-logo { height: 36px; width: auto; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
 
-/* Log in button (header) */
-.login-btn { gap: 8px; }
-.login-ico { flex: none; }
-@media (max-width: 640px) {
-  .login-btn { min-height: 36px; min-width: 36px; padding: 4px 8px; border-color: var(--line); }
-  .login-txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .langs a { min-width: 34px; padding: 4px 5px; }
-}
+/* Contact: direct email button, short form title, discreet admin access in the footer */
+.mail-btn { gap: 12px; padding-inline: 28px; }
+.mail-btn svg { flex: none; }
+.form-title { font-family: var(--display); font-size: 1.45rem; font-weight: 600; line-height: 1.2; }
+.foot-admin { font: inherit; font-size: .85rem; color: var(--muted); background: none; border: 0; padding: 4px 0; min-height: 24px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: .2em; }
+.foot-admin:hover { color: var(--ink); }
 
 /* News & events (replaces the FAQ) */
 .news-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }

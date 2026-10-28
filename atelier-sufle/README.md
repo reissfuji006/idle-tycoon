@@ -3,17 +3,17 @@
 Website for **Atelier Suflé**: one-to-one flute lessons with Suhsuan Wang in Bonn, Köln and online, in English, German, Traditional and Simplified Chinese.
 
 - Fast static pages (good for Google), hosted free on GitHub Pages.
-- An **admin mode** on the site itself: Suhsuan logs in (Google or email) and changes texts, photos, lessons, news and sections without touching code.
-- Visitors can also log in (client mode): their name shows in the header and the booking form is pre-filled.
+- Built for one goal: visitors understand the offer in seconds and send Suhsuan an email (big **Email Suhsuan** button, or a 3-field form).
+- An **admin mode** on the site itself, invisible to visitors: Suhsuan opens it with the discreet **Admin** link in the footer (or `…/#admin`), logs in (Google or email) and changes texts, photos, lessons, news and sections without touching code.
 
 ## How it works
 
 ```
 content/site.json           All content: texts in 4 languages, photos, lists, sections (source for the build)
 assets/js/render.mjs        Draws the page from the content. Shared by the build and the browser
-assets/js/main.mjs          Page start: behaviours, loads the latest published content, "Log in" button
+assets/js/main.mjs          Page start: behaviours, loads the latest published content, footer "Admin" link
 assets/js/behaviors.mjs     Music staff and flute sound, form, menu, mobile booking bar
-assets/js/admin.mjs         Login dialog, client mode, admin bar and edit mode (loaded only on demand)
+assets/js/admin.mjs         Admin login, admin bar and edit mode (loaded only on demand)
 assets/js/firebase-config.js  Firebase project settings (empty until set up)
 assets/js/vendor/           Firebase SDK and Chinese converter, bundled (npm run vendor)
 assets/css/site.css         Site styles;  assets/css/admin.css  admin styles (loaded only on demand)
@@ -34,7 +34,7 @@ After logging in with an admin account, a dark bar appears at the bottom of the 
 - **Photos**: click a photo to replace it (resized automatically). Add photos to the Music section or to news items.
 - **Lists**: add, move (↑ ↓) or remove items in "For", "Lesson length", "Where", "How to start", Music photos and News.
 - **Sections**: move, hide/show, or add a new section (title, text, optional photo) anywhere; delete added sections.
-- **News & events**: add an item with date, title, text, photo and optional link. Shown newest first; dated items are also given to Google as events.
+- **News & events**: add an item with date, title, text, photo and optional link. Shown newest first; dated items are also given to Google as events. The section (and its menu link) stays hidden from visitors until the first item is published.
 - **Settings**: page title and description for Google (per language), contact email, Instagram link.
 - **Publish** / **Discard changes** / **History** (restore any of the last 20 published versions). Unpublished work is kept on the device as a draft.
 
@@ -48,9 +48,9 @@ After logging in with an admin account, a dark bar appears at the bottom of the 
 4. Still in Firestore, **Data** tab → **Start collection** `admins` → **Document ID**: `hsuan41213@gmail.com` (lowercase) → add one field, e.g. `role` = `admin` → Save. Every email listed here is an admin; nobody can add themselves from the website.
 5. **Build → Storage → Get started** (Firebase asks to switch to the pay-as-you-go *Blaze* plan; the free quota covers this site, and you can set a budget alert of 1 €). Location **europe-west3**. **Rules** tab: paste `firebase/storage.rules` → **Publish**.
 6. **Project settings (gear) → Your apps → Web (</>)** → register "Atelier Suflé" → copy the shown values into `assets/js/firebase-config.js` (`apiKey`, `authDomain`, `projectId`, `storageBucket`, `appId`) → commit and push.
-7. Suhsuan opens the site, clicks **Log in → Continue with Google** with `hsuan41213@gmail.com`: the admin bar appears. Her first **Publish** creates the online content.
+7. Suhsuan opens the site, clicks **Admin** at the bottom of the page (or bookmarks `…/#admin`) → **Continue with Google** with `hsuan41213@gmail.com`: the admin bar appears. Her first **Publish** creates the online content. Any account that is not listed as admin is told it has no access and signed out; visitors never need an account.
 
-The values in `firebase-config.js` are public by design; the security rules decide who can write. Rules tested: visitors and clients cannot publish or upload, an unverified email cannot act as admin even if listed, and nobody can make themselves admin.
+The values in `firebase-config.js` are public by design; the security rules decide who can write. Rules tested: visitors and non-admin accounts cannot publish or upload, an unverified email cannot act as admin even if listed, and nobody can make themselves admin.
 
 ## Publish the website (GitHub Pages)
 
@@ -89,6 +89,6 @@ The staff plays *Mary Had a Little Lamb* on B, A, G with a soft recorder-like fl
 
 ## Quality checks run before delivery
 
-- Pixel comparison with the previous version: hero, About, Lessons and Music identical in all languages on phone and desktop; Contact HTML identical; only the header (Log in button) and FAQ → News changed.
-- End-to-end test against the Firebase emulators (30 of 31 checks): login, client mode, admin editing, photo upload, sections, publish, visitors see the change, Traditional → Simplified, history restore, and the security rules. Not testable in the build environment: the real Google sign-in window (its network blocks apis.google.com).
+- Pixel comparison with the earlier version: hero, About, Lessons and Music identical in all languages on phone and desktop.
+- End-to-end test against the Firebase emulators: admin login, refusal of non-admin accounts, admin editing, photo upload, sections, publish, visitors see the change, Traditional → Simplified, history restore, and the security rules. Not testable in the build environment: the real Google sign-in window (its network blocks apis.google.com).
 - html-validate: no errors. axe-core (WCAG 2.2 AA): no violations on all pages and on the login dialog. Lighthouse (mobile): Performance 94-97, Accessibility 100, Best Practices 100, SEO 100.

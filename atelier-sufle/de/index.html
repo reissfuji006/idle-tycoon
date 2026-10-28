@@ -41,12 +41,10 @@
       <a href="#about" data-section="about">Über mich</a>
       <a href="#lessons" data-section="lessons">Unterricht</a>
       <a href="#music" data-section="music">Musik</a>
-      <a href="#news" data-section="news">Neuigkeiten</a>
       <a href="#contact" data-section="contact">Kontakt</a>
     </nav>
     <nav class="langs" aria-label="Sprache"><a href="../index.html" hreflang="en" lang="en" title="English">EN</a><a href="../de/index.html" hreflang="de" lang="de" title="Deutsch" aria-current="true">DE</a><a href="../zh-hant/index.html" hreflang="zh-Hant" lang="zh-Hant" title="繁體中文">繁中</a><a href="../zh-hans/index.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">简中</a></nav>
     <a class="btn btn-sm head-cta" href="#contact">Stunde anfragen</a>
-    <button class="btn btn-sm btn-ghost login-btn" type="button" id="login-btn" aria-haspopup="dialog"><svg class="login-ico" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="7" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 17.5c.9-3.4 3.4-5.2 6.5-5.2s5.6 1.8 6.5 5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="login-txt">Anmelden</span></button>
   </div>
   <span class="progress" aria-hidden="true"></span>
 </header>
@@ -166,25 +164,13 @@
     </div>
   </section>
 
-  <section class="block news" id="news" aria-labelledby="news-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="label">Neuigkeiten</p>
-        <h2 id="news-title">Neuigkeiten <em>&amp; Termine</em></h2>
-      </div>
-      <div class="news-list">
-        <div class="news-empty"><p>Hier erscheinen bald Konzerte, Termine und Neuigkeiten aus dem Atelier.</p><a class="btn btn-ghost" href="https://www.instagram.com/ateliersufle.music/" target="_blank" rel="noopener">Auf Instagram folgen <span class="sr-only">(@ateliersufle.music)</span></a></div>
-
-      </div>
-    </div>
-  </section>
-
   <section class="block contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact-grid">
       <div class="contact-info">
         <p class="label">Kontakt</p>
         <h2 id="contact-title">Erste Stunde <em>anfragen</em></h2>
-        <p class="lead">Senden Sie eine kurze Anfrage. Suhsuan antwortet per E-Mail, um eine erste Stunde zu vereinbaren.</p>
+        <p class="lead">Schreiben Sie eine kurze E-Mail: für wen der Unterricht ist, Alter und Niveau. Suhsuan antwortet per E-Mail, um eine erste Stunde zu vereinbaren.</p>
+        <a class="btn mail-btn" id="mail-btn" href="mailto:hsuan41213@gmail.com?subject=Fl%C3%B6tenunterricht%20%E2%80%93%20Atelier%20Sufl%C3%A9"><svg aria-hidden="true" viewBox="0 0 20 16" width="20" height="16"><rect x="1" y="1" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m2 3 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>E-Mail an Suhsuan</a>
         <dl class="info">
           <div><dt>E-Mail</dt><dd><a id="email" href="mailto:hsuan41213@gmail.com">hsuan41213@gmail.com</a> <button class="copy" type="button" id="copy">Kopieren</button></dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/ateliersufle.music/" target="_blank" rel="noopener">@ateliersufle.music</a></dd></div>
@@ -192,6 +178,7 @@
         </dl>
       </div>
       <form class="form" id="contact-form" action="https://formsubmit.co/hsuan41213@gmail.com" method="POST" novalidate>
+        <p class="form-title">Oder hier eine kurze Nachricht hinterlassen</p>
         <p class="form-hint">Mit * markierte Felder sind Pflichtfelder.</p>
         <div class="field-row">
           <div class="field">
@@ -205,33 +192,9 @@
             <p class="err" id="f-mail-err" hidden>Bitte geben Sie eine gültige E-Mail-Adresse ein.</p>
           </div>
         </div>
-        <div class="field-row three">
-          <div class="field">
-            <label for="f-for">Unterricht für</label>
-            <select id="f-for" name="for"><option>Ein Kind</option><option>Jugendliche(n)</option><option>Mich selbst (erwachsen)</option></select>
-          </div>
-          <div class="field">
-            <label for="f-level">Niveau</label>
-            <select id="f-level" name="level"><option>Anfänger</option><option>Etwas Erfahrung</option><option>Fortgeschritten</option></select>
-          </div>
-          <div class="field">
-            <label for="f-place">Wo</label>
-            <select id="f-place" name="place"><option>Bonn</option><option>Köln</option><option>Online</option><option>Noch offen</option></select>
-          </div>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-age">Alter <span class="opt">(optional)</span></label>
-            <input id="f-age" type="text" name="age" inputmode="numeric" maxlength="3" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="f-phone">Telefon <span class="opt">(optional)</span></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-          </div>
-        </div>
         <div class="field">
           <label for="f-msg">Nachricht <span class="opt">(optional)</span></label>
-          <textarea id="f-msg" name="message" rows="3" placeholder="Ziele, Zeiten, Fragen…"></textarea>
+          <textarea id="f-msg" name="message" rows="3" placeholder="Für wen, Alter, Niveau, Bonn / Köln / online…"></textarea>
         </div>
         <input type="hidden" name="language" value="Deutsch">
         <div class="hp" aria-hidden="true"><label for="f-hp">Leave empty</label><input id="f-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
@@ -253,6 +216,7 @@
       <a href="../impressum.html">Impressum</a>
       <a href="../datenschutz.html">Datenschutz</a>
       <span>© <span id="year">2026</span> Atelier Suflé · Suhsuan Wang</span>
+      <button class="foot-admin" type="button" id="login-btn" aria-haspopup="dialog">Admin</button>
     </nav>
   </div>
 </footer>

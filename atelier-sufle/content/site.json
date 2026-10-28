@@ -200,7 +200,7 @@
    "photo.concert.alt": "Suhsuan Wang playing the flute in a chamber music concert",
    "contact.label": "Contact",
    "contact.title": "Book a <em>first lesson</em>",
-   "contact.lead": "Send a short request. Suhsuan replies by email to arrange a first lesson.",
+   "contact.lead": "Write a short email: who the lessons are for, their age and level. Suhsuan replies by email to arrange a first lesson.",
    "contact.email": "Email",
    "contact.copy": "Copy",
    "contact.copied": "Copied",
@@ -223,7 +223,7 @@
    "f.place": "Where",
    "o.unsure": "Not sure yet",
    "f.msg": "Message",
-   "f.ph": "Goals, availability, questions…",
+   "f.ph": "Who the lessons are for, age, level, Bonn / Köln / online…",
    "f.required": "Fields marked * are required.",
    "f.send": "Send request",
    "f.sending": "Sending…",
@@ -244,7 +244,11 @@
    "news.title": "News <em>&amp; events</em>",
    "news.empty": "Upcoming concerts, events and news from the atelier will appear here.",
    "news.more": "Read more",
-   "nav.login": "Log in"
+   "nav.login": "Log in",
+   "nav.admin": "Admin",
+   "contact.write": "Email Suhsuan",
+   "contact.subject": "Flute lessons – Atelier Suflé",
+   "contact.formTitle": "Or leave a short message here"
   },
   "de": {
    "meta.title": "Querflötenunterricht Bonn, Köln &amp; online | Atelier Suflé",
@@ -321,7 +325,7 @@
    "photo.concert.alt": "Suhsuan Wang spielt Flöte bei einem Kammermusikkonzert",
    "contact.label": "Kontakt",
    "contact.title": "Erste Stunde <em>anfragen</em>",
-   "contact.lead": "Senden Sie eine kurze Anfrage. Suhsuan antwortet per E-Mail, um eine erste Stunde zu vereinbaren.",
+   "contact.lead": "Schreiben Sie eine kurze E-Mail: für wen der Unterricht ist, Alter und Niveau. Suhsuan antwortet per E-Mail, um eine erste Stunde zu vereinbaren.",
    "contact.email": "E-Mail",
    "contact.copy": "Kopieren",
    "contact.copied": "Kopiert",
@@ -344,7 +348,7 @@
    "f.place": "Wo",
    "o.unsure": "Noch offen",
    "f.msg": "Nachricht",
-   "f.ph": "Ziele, Zeiten, Fragen…",
+   "f.ph": "Für wen, Alter, Niveau, Bonn / Köln / online…",
    "f.required": "Mit * markierte Felder sind Pflichtfelder.",
    "f.send": "Anfrage senden",
    "f.sending": "Wird gesendet…",
@@ -365,7 +369,11 @@
    "news.title": "Neuigkeiten <em>&amp; Termine</em>",
    "news.empty": "Hier erscheinen bald Konzerte, Termine und Neuigkeiten aus dem Atelier.",
    "news.more": "Mehr lesen",
-   "nav.login": "Anmelden"
+   "nav.login": "Anmelden",
+   "nav.admin": "Admin",
+   "contact.write": "E-Mail an Suhsuan",
+   "contact.subject": "Flötenunterricht – Atelier Suflé",
+   "contact.formTitle": "Oder hier eine kurze Nachricht hinterlassen"
   },
   "zh-hant": {
    "meta.title": "波昂、科隆及線上長笛課程 | Atelier Suflé",
@@ -442,7 +450,7 @@
    "photo.concert.alt": "Suhsuan Wang 在室內樂音樂會中演奏長笛",
    "contact.label": "聯絡",
    "contact.title": "預約<em>第一堂課</em>",
-   "contact.lead": "送出簡短的詢問，Suhsuan 會以電子郵件回覆，安排第一堂課。",
+   "contact.lead": "寫一封簡短的電子郵件，說明上課對象、年齡與程度。Suhsuan 會以電子郵件回覆，安排第一堂課。",
    "contact.email": "電子郵件",
    "contact.copy": "複製",
    "contact.copied": "已複製",
@@ -465,7 +473,7 @@
    "f.place": "地點",
    "o.unsure": "尚未決定",
    "f.msg": "留言",
-   "f.ph": "學習目標、方便的時間、問題……",
+   "f.ph": "上課對象、年齡、程度、波昂／科隆／線上……",
    "f.required": "標示 * 的欄位為必填。",
    "f.send": "送出詢問",
    "f.sending": "傳送中……",
@@ -486,7 +494,11 @@
    "news.title": "最新消息<em>與活動</em>",
    "news.empty": "工作室的音樂會、活動與最新消息將會在這裡公布。",
    "news.more": "閱讀更多",
-   "nav.login": "登入"
+   "nav.login": "登入",
+   "nav.admin": "管理",
+   "contact.write": "寫信給 Suhsuan",
+   "contact.subject": "長笛課程 – Atelier Suflé",
+   "contact.formTitle": "或在這裡留下簡短訊息"
   },
   "zh-hans": {
    "meta.title": "波恩、科隆及在线长笛课程 | Atelier Suflé",
@@ -563,7 +575,7 @@
    "photo.concert.alt": "Suhsuan Wang 在室内乐音乐会中演奏长笛",
    "contact.label": "联系",
    "contact.title": "预约<em>第一堂课</em>",
-   "contact.lead": "送出简短的询问，Suhsuan 会以电子邮箱回复，安排第一堂课。",
+   "contact.lead": "写一封简短的邮件，说明上课对象、年龄与程度。Suhsuan 会通过邮件回复，安排第一堂课。",
    "contact.email": "电子邮箱",
    "contact.copy": "复制",
    "contact.copied": "已复制",
@@ -586,7 +598,7 @@
    "f.place": "地点",
    "o.unsure": "尚未决定",
    "f.msg": "留言",
-   "f.ph": "学习目标、方便的时间、问题……",
+   "f.ph": "上课对象、年龄、程度、波恩／科隆／在线……",
    "f.required": "标示 * 的栏位为必填。",
    "f.send": "送出询问",
    "f.sending": "传送中……",
@@ -607,7 +619,11 @@
    "news.title": "最新消息<em>与活动</em>",
    "news.empty": "工作室的音乐会、活动与最新消息将会在这里公布。",
    "news.more": "阅读更多",
-   "nav.login": "登录"
+   "nav.login": "登录",
+   "nav.admin": "管理",
+   "contact.write": "写信给 Suhsuan",
+   "contact.subject": "长笛课程 – Atelier Suflé",
+   "contact.formTitle": "或在这里留下简短信息"
   }
  }
 }

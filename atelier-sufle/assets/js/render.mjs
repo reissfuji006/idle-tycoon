@@ -80,9 +80,12 @@ const item = (x, list, id, inner, tag = 'div') =>
 const addBtn = (x, list, label) => x.edit ? `<button type="button" class="adm-add" data-add="${list}">+ ${label}</button>` : '';
 
 // ---------- Sections ----------
+// A section is shown to visitors unless it is hidden, or it is News without any item yet.
+const visible = (x, s) => !s.hidden && !(s.type === 'news' && !x.c.lists.news.length);
+
 function header(x, sections) {
   const navTypes = { about: 'nav.about', lessons: 'nav.lessons', music: 'nav.music', news: 'nav.news', contact: 'nav.contact' };
-  const nav = sections.filter(s => !s.hidden).map(s => {
+  const nav = sections.filter(s => visible(x, s) || (x.edit && !s.hidden)).map(s => {
     const key = s.type === 'custom' ? `custom.${s.id}.label` : navTypes[s.type];
     return key ? `      <a href="#${s.id}" data-section="${s.id}">${x.html(key)}</a>` : '';
   }).filter(Boolean).join('\n');
@@ -95,7 +98,6 @@ ${nav}
     </nav>
     <nav class="langs" aria-label="${x.plain('lang.label')}">${langs}</nav>
     <a class="btn btn-sm head-cta" href="#contact">${x.html('cta.short')}</a>
-    <button class="btn btn-sm btn-ghost login-btn" type="button" id="login-btn" aria-haspopup="dialog"><svg class="login-ico" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="7" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 17.5c.9-3.4 3.4-5.2 6.5-5.2s5.6 1.8 6.5 5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="login-txt">${x.html('nav.login')}</span></button>
   </div>
   <span class="progress" aria-hidden="true"></span>
 </header>`;
@@ -256,7 +258,6 @@ function news(x, sec) {
 }
 
 function contact(x, sec) {
-  const places = x.c.lists.places.map(i => `<option>${x.plain(`where.${i.id}`)}</option>`).join('');
   const s = x.s;
   return `  <section class="block contact" id="${sec.id}" aria-labelledby="contact-title">
     <div class="wrap contact-grid">
@@ -264,6 +265,7 @@ function contact(x, sec) {
         ${x.T('p', 'contact.label', 'class="label"')}
         ${x.T('h2', 'contact.title', 'id="contact-title"')}
         ${x.T('p', 'contact.lead', 'class="lead"')}
+        <a class="btn mail-btn" id="mail-btn" href="mailto:${esc(s.email)}?subject=${encodeURIComponent(x.raw('contact.subject').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'))}"><svg aria-hidden="true" viewBox="0 0 20 16" width="20" height="16"><rect x="1" y="1" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m2 3 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>${x.html('contact.write')}</a>
         <dl class="info">
           <div><dt>${x.html('contact.email')}</dt><dd><a id="email" href="mailto:${esc(s.email)}">${esc(s.email)}</a> <button class="copy" type="button" id="copy">${x.html('contact.copy')}</button></dd></div>
           <div><dt>${x.html('contact.insta')}</dt><dd><a href="${esc(s.instagram)}" target="_blank" rel="noopener">${esc(s.instagramHandle)}</a></dd></div>
@@ -271,6 +273,7 @@ function contact(x, sec) {
         </dl>
       </div>
       <form class="form" id="contact-form" action="https://formsubmit.co/${esc(s.email)}" method="POST" novalidate>
+        ${x.T('p', 'contact.formTitle', 'class="form-title"')}
         <p class="form-hint">${x.html('f.required')}</p>
         <div class="field-row">
           <div class="field">
@@ -282,30 +285,6 @@ function contact(x, sec) {
             <label for="f-mail">${x.html('f.email')} <span aria-hidden="true">*</span></label>
             <input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="f-mail-err">
             <p class="err" id="f-mail-err" hidden>${x.html('err.email')}</p>
-          </div>
-        </div>
-        <div class="field-row three">
-          <div class="field">
-            <label for="f-for">${x.html('f.for')}</label>
-            <select id="f-for" name="for"><option>${x.plain('o.child')}</option><option>${x.plain('o.teen')}</option><option>${x.plain('o.adult')}</option></select>
-          </div>
-          <div class="field">
-            <label for="f-level">${x.html('f.level')}</label>
-            <select id="f-level" name="level"><option>${x.plain('o.beginner')}</option><option>${x.plain('o.some')}</option><option>${x.plain('o.advanced')}</option></select>
-          </div>
-          <div class="field">
-            <label for="f-place">${x.html('f.place')}</label>
-            <select id="f-place" name="place">${places}<option>${x.plain('o.unsure')}</option></select>
-          </div>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-age">${x.html('f.age')} <span class="opt">(${x.html('f.optional')})</span></label>
-            <input id="f-age" type="text" name="age" inputmode="numeric" maxlength="3" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="f-phone">${x.html('f.phone')} <span class="opt">(${x.html('f.optional')})</span></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel">
           </div>
         </div>
         <div class="field">
@@ -350,6 +329,7 @@ function footer(x) {
       <a href="${x.root}impressum.html">${x.html('footer.legal')}</a>
       <a href="${x.root}datenschutz.html">${x.html('footer.privacy')}</a>
       <span>© <span id="year">2026</span> Atelier Suflé · Suhsuan Wang</span>
+      <button class="foot-admin" type="button" id="login-btn" aria-haspopup="dialog">${x.html('nav.admin')}</button>
     </nav>
   </div>
 </footer>`;
@@ -359,7 +339,7 @@ function footer(x) {
 function sectionBlock(x, sec, i, n) {
   const fn = RENDER[sec.type];
   if (!fn) return '';
-  if (sec.hidden && !x.edit) return '';
+  if (!x.edit && !visible(x, sec)) return '';
   let html = fn(x, sec);
   if (!x.edit) return html;
   const name = sec.type === 'custom' ? x.plain(`custom.${sec.id}.label`) || 'Section' : sec.type;

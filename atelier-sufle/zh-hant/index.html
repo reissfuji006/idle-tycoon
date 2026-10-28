@@ -41,12 +41,10 @@
       <a href="#about" data-section="about">關於</a>
       <a href="#lessons" data-section="lessons">課程</a>
       <a href="#music" data-section="music">音樂</a>
-      <a href="#news" data-section="news">最新消息</a>
       <a href="#contact" data-section="contact">聯絡</a>
     </nav>
     <nav class="langs" aria-label="語言"><a href="../index.html" hreflang="en" lang="en" title="English">EN</a><a href="../de/index.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="../zh-hant/index.html" hreflang="zh-Hant" lang="zh-Hant" title="繁體中文" aria-current="true">繁中</a><a href="../zh-hans/index.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">简中</a></nav>
     <a class="btn btn-sm head-cta" href="#contact">預約上課</a>
-    <button class="btn btn-sm btn-ghost login-btn" type="button" id="login-btn" aria-haspopup="dialog"><svg class="login-ico" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="7" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 17.5c.9-3.4 3.4-5.2 6.5-5.2s5.6 1.8 6.5 5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="login-txt">登入</span></button>
   </div>
   <span class="progress" aria-hidden="true"></span>
 </header>
@@ -166,25 +164,13 @@
     </div>
   </section>
 
-  <section class="block news" id="news" aria-labelledby="news-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="label">最新消息</p>
-        <h2 id="news-title">最新消息<em>與活動</em></h2>
-      </div>
-      <div class="news-list">
-        <div class="news-empty"><p>工作室的音樂會、活動與最新消息將會在這裡公布。</p><a class="btn btn-ghost" href="https://www.instagram.com/ateliersufle.music/" target="_blank" rel="noopener">追蹤 Instagram <span class="sr-only">(@ateliersufle.music)</span></a></div>
-
-      </div>
-    </div>
-  </section>
-
   <section class="block contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact-grid">
       <div class="contact-info">
         <p class="label">聯絡</p>
         <h2 id="contact-title">預約<em>第一堂課</em></h2>
-        <p class="lead">送出簡短的詢問，Suhsuan 會以電子郵件回覆，安排第一堂課。</p>
+        <p class="lead">寫一封簡短的電子郵件，說明上課對象、年齡與程度。Suhsuan 會以電子郵件回覆，安排第一堂課。</p>
+        <a class="btn mail-btn" id="mail-btn" href="mailto:hsuan41213@gmail.com?subject=%E9%95%B7%E7%AC%9B%E8%AA%B2%E7%A8%8B%20%E2%80%93%20Atelier%20Sufl%C3%A9"><svg aria-hidden="true" viewBox="0 0 20 16" width="20" height="16"><rect x="1" y="1" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m2 3 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>寫信給 Suhsuan</a>
         <dl class="info">
           <div><dt>電子郵件</dt><dd><a id="email" href="mailto:hsuan41213@gmail.com">hsuan41213@gmail.com</a> <button class="copy" type="button" id="copy">複製</button></dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/ateliersufle.music/" target="_blank" rel="noopener">@ateliersufle.music</a></dd></div>
@@ -192,6 +178,7 @@
         </dl>
       </div>
       <form class="form" id="contact-form" action="https://formsubmit.co/hsuan41213@gmail.com" method="POST" novalidate>
+        <p class="form-title">或在這裡留下簡短訊息</p>
         <p class="form-hint">標示 * 的欄位為必填。</p>
         <div class="field-row">
           <div class="field">
@@ -205,33 +192,9 @@
             <p class="err" id="f-mail-err" hidden>請輸入有效的電子郵件地址。</p>
           </div>
         </div>
-        <div class="field-row three">
-          <div class="field">
-            <label for="f-for">上課對象</label>
-            <select id="f-for" name="for"><option>孩子</option><option>青少年</option><option>我自己（成人）</option></select>
-          </div>
-          <div class="field">
-            <label for="f-level">程度</label>
-            <select id="f-level" name="level"><option>零基礎</option><option>有些經驗</option><option>進階</option></select>
-          </div>
-          <div class="field">
-            <label for="f-place">地點</label>
-            <select id="f-place" name="place"><option>波昂</option><option>科隆</option><option>線上</option><option>尚未決定</option></select>
-          </div>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-age">學生年齡 <span class="opt">(選填)</span></label>
-            <input id="f-age" type="text" name="age" inputmode="numeric" maxlength="3" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="f-phone">電話 <span class="opt">(選填)</span></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-          </div>
-        </div>
         <div class="field">
           <label for="f-msg">留言 <span class="opt">(選填)</span></label>
-          <textarea id="f-msg" name="message" rows="3" placeholder="學習目標、方便的時間、問題……"></textarea>
+          <textarea id="f-msg" name="message" rows="3" placeholder="上課對象、年齡、程度、波昂／科隆／線上……"></textarea>
         </div>
         <input type="hidden" name="language" value="繁體中文">
         <div class="hp" aria-hidden="true"><label for="f-hp">Leave empty</label><input id="f-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
@@ -253,6 +216,7 @@
       <a href="../impressum.html">法律聲明（Impressum）</a>
       <a href="../datenschutz.html">隱私權政策</a>
       <span>© <span id="year">2026</span> Atelier Suflé · Suhsuan Wang</span>
+      <button class="foot-admin" type="button" id="login-btn" aria-haspopup="dialog">管理</button>
     </nav>
   </div>
 </footer>

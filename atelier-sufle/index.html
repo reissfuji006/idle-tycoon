@@ -41,12 +41,10 @@
       <a href="#about" data-section="about">About</a>
       <a href="#lessons" data-section="lessons">Lessons</a>
       <a href="#music" data-section="music">Music</a>
-      <a href="#news" data-section="news">News</a>
       <a href="#contact" data-section="contact">Contact</a>
     </nav>
     <nav class="langs" aria-label="Language"><a href="index.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="de/index.html" hreflang="de" lang="de" title="Deutsch">DE</a><a href="zh-hant/index.html" hreflang="zh-Hant" lang="zh-Hant" title="繁體中文">繁中</a><a href="zh-hans/index.html" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">简中</a></nav>
     <a class="btn btn-sm head-cta" href="#contact">Book a lesson</a>
-    <button class="btn btn-sm btn-ghost login-btn" type="button" id="login-btn" aria-haspopup="dialog"><svg class="login-ico" aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="7" r="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 17.5c.9-3.4 3.4-5.2 6.5-5.2s5.6 1.8 6.5 5.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="login-txt">Log in</span></button>
   </div>
   <span class="progress" aria-hidden="true"></span>
 </header>
@@ -166,25 +164,13 @@
     </div>
   </section>
 
-  <section class="block news" id="news" aria-labelledby="news-title">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="label">News</p>
-        <h2 id="news-title">News <em>&amp; events</em></h2>
-      </div>
-      <div class="news-list">
-        <div class="news-empty"><p>Upcoming concerts, events and news from the atelier will appear here.</p><a class="btn btn-ghost" href="https://www.instagram.com/ateliersufle.music/" target="_blank" rel="noopener">Follow on Instagram <span class="sr-only">(@ateliersufle.music)</span></a></div>
-
-      </div>
-    </div>
-  </section>
-
   <section class="block contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap contact-grid">
       <div class="contact-info">
         <p class="label">Contact</p>
         <h2 id="contact-title">Book a <em>first lesson</em></h2>
-        <p class="lead">Send a short request. Suhsuan replies by email to arrange a first lesson.</p>
+        <p class="lead">Write a short email: who the lessons are for, their age and level. Suhsuan replies by email to arrange a first lesson.</p>
+        <a class="btn mail-btn" id="mail-btn" href="mailto:hsuan41213@gmail.com?subject=Flute%20lessons%20%E2%80%93%20Atelier%20Sufl%C3%A9"><svg aria-hidden="true" viewBox="0 0 20 16" width="20" height="16"><rect x="1" y="1" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m2 3 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Email Suhsuan</a>
         <dl class="info">
           <div><dt>Email</dt><dd><a id="email" href="mailto:hsuan41213@gmail.com">hsuan41213@gmail.com</a> <button class="copy" type="button" id="copy">Copy</button></dd></div>
           <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/ateliersufle.music/" target="_blank" rel="noopener">@ateliersufle.music</a></dd></div>
@@ -192,6 +178,7 @@
         </dl>
       </div>
       <form class="form" id="contact-form" action="https://formsubmit.co/hsuan41213@gmail.com" method="POST" novalidate>
+        <p class="form-title">Or leave a short message here</p>
         <p class="form-hint">Fields marked * are required.</p>
         <div class="field-row">
           <div class="field">
@@ -205,33 +192,9 @@
             <p class="err" id="f-mail-err" hidden>Please enter a valid email address.</p>
           </div>
         </div>
-        <div class="field-row three">
-          <div class="field">
-            <label for="f-for">Lessons for</label>
-            <select id="f-for" name="for"><option>A child</option><option>A teenager</option><option>Myself (adult)</option></select>
-          </div>
-          <div class="field">
-            <label for="f-level">Level</label>
-            <select id="f-level" name="level"><option>Complete beginner</option><option>Some experience</option><option>Advanced</option></select>
-          </div>
-          <div class="field">
-            <label for="f-place">Where</label>
-            <select id="f-place" name="place"><option>Bonn</option><option>Köln</option><option>Online</option><option>Not sure yet</option></select>
-          </div>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="f-age">Student’s age <span class="opt">(optional)</span></label>
-            <input id="f-age" type="text" name="age" inputmode="numeric" maxlength="3" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="f-phone">Phone <span class="opt">(optional)</span></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel">
-          </div>
-        </div>
         <div class="field">
           <label for="f-msg">Message <span class="opt">(optional)</span></label>
-          <textarea id="f-msg" name="message" rows="3" placeholder="Goals, availability, questions…"></textarea>
+          <textarea id="f-msg" name="message" rows="3" placeholder="Who the lessons are for, age, level, Bonn / Köln / online…"></textarea>
         </div>
         <input type="hidden" name="language" value="English">
         <div class="hp" aria-hidden="true"><label for="f-hp">Leave empty</label><input id="f-hp" type="text" name="_honey" tabindex="-1" autocomplete="off"></div>
@@ -253,6 +216,7 @@
       <a href="impressum.html">Legal notice (Impressum)</a>
       <a href="datenschutz.html">Privacy policy</a>
       <span>© <span id="year">2026</span> Atelier Suflé · Suhsuan Wang</span>
+      <button class="foot-admin" type="button" id="login-btn" aria-haspopup="dialog">Admin</button>
     </nav>
   </div>
 </footer>

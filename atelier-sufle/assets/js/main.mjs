@@ -2,7 +2,7 @@
 // 1. Starts the behaviours on the static page.
 // 2. Fetches the latest published content from Firestore (REST, no SDK for visitors) and
 //    re-renders the page if it is newer than the build.
-// 3. Loads the login / admin module only when someone clicks "Log in" (or has a session).
+// 3. Loads the admin module only on a click on "Admin" (footer), on …/#admin, or with an admin session.
 import { renderApp, jsData } from './render.mjs';
 import { initBehaviors } from './behaviors.mjs';
 import config from './firebase-config.js';
@@ -64,5 +64,7 @@ bindLogin();
   } catch (e) { /* offline or not configured: the static page stays as built */ }
   let resume = false;
   try { resume = localStorage.getItem('sufle-auth') === '1'; } catch (e) {}
-  if (resume) openAdmin('resume');
+  // Suhsuan can bookmark …/#admin to open the login directly.
+  if (location.hash === '#admin') openAdmin('login');
+  else if (resume) openAdmin('resume');
 })();
