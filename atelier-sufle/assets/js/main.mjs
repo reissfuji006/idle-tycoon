@@ -1,8 +1,7 @@
 // Atelier Suflé: page entry point.
-// 1. Starts the behaviours on the static page.
-// 2. Fetches the latest published content from Firestore (REST, no SDK for visitors) and
-//    re-renders the page if it is newer than the build.
-// 3. Loads the admin module only on a click on "Admin" (footer), on …/#admin, or with an admin session.
+// Visitors get the static page only: no request to Firebase or any other backend.
+// The admin module (Firebase SDK) loads only on a click on "Admin" (footer), on …/#admin,
+// or when the owner already has a session on this device.
 import { renderApp, jsData } from './render.mjs';
 import { initBehaviors } from './behaviors.mjs';
 import config from './firebase-config.js';
@@ -22,17 +21,8 @@ function bindLogin() {
   if (button) button.addEventListener('click', () => openAdmin('login'));
 }
 
-async function fetchLive() {
-  if (!config.projectId) return null;
-  const base = config.useEmulators ? `http://${config.emulatorHost || '127.0.0.1'}:8080` : 'https://firestore.googleapis.com';
-  const res = await fetch(`${base}/v1/projects/${config.projectId}/databases/(default)/documents/site/content`, { cache: 'no-store' });
-  if (!res.ok) return null;
-  const doc = await res.json();
-  const json = doc.fields && doc.fields.json && doc.fields.json.stringValue;
-  return json ? JSON.parse(json) : null;
-}
-
-// The published content shipped with the site, used when Firestore is empty or not set up.
+// The published content shipped with the site (without private settings), used by the admin
+// mode as a starting point when nothing has been published from the admin mode yet.
 async function fetchBuilt() {
   const res = await fetch(`${root}content/site.json`, { cache: 'no-store' });
   return res.ok ? res.json() : null;
@@ -41,7 +31,7 @@ async function fetchBuilt() {
 export const site = {
   lang, root, config, baked,
   content: null,
-  fetchLive, fetchBuilt,
+  fetchBuilt,
   render(content, { edit = false } = {}) {
     app.innerHTML = renderApp(content, { lang, root, edit });
     initBehaviors(jsData(content, lang), root, { edit });
@@ -49,22 +39,11 @@ export const site = {
     document.dispatchEvent(new CustomEvent('sufle:render', { detail: { edit } }));
   }
 };
-window.SufleSite = site;
 
 initBehaviors(baked, root);
 bindLogin();
 
-(async () => {
-  try {
-    const live = await fetchLive();
-    if (live) {
-      site.content = live;
-      if ((live.meta?.version || 0) > (baked.version || 0)) site.render(live);
-    }
-  } catch (e) { /* offline or not configured: the static page stays as built */ }
-  let resume = false;
-  try { resume = localStorage.getItem('sufle-auth') === '1'; } catch (e) {}
-  // Suhsuan can bookmark …/#admin to open the login directly.
-  if (location.hash === '#admin') openAdmin('login');
-  else if (resume) openAdmin('resume');
-})();
+let resume = false;
+try { resume = localStorage.getItem('sufle-auth') === '1'; } catch (e) { /* storage blocked */ }
+if (location.hash === '#admin') openAdmin('login');
+else if (resume) openAdmin('resume');

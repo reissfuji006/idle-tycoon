@@ -270,7 +270,7 @@ function contact(x, sec) {
           <div><dt>${x.html('contact.where')}</dt>${x.T('dd', 'contact.places')}</div>
         </dl>
       </div>
-      <form class="form" id="contact-form" action="${esc(s.formEndpoint || `https://formsubmit.co/${s.email}`)}" method="POST" novalidate>
+      <form class="form" id="contact-form" action="${esc(s.formEndpoint || (s.email ? `https://formsubmit.co/${s.email}` : ''))}" method="POST" novalidate>
         ${x.T('p', 'contact.formTitle', 'class="form-title"')}
         <p class="form-hint">${x.html('f.required')}</p>
         <div class="field-row">

@@ -6,23 +6,24 @@
 //   admin:  a verified email listed in Firestore /admins/{email}. Gets the admin bar: edit the page
 //           in place, replace photos, add/move/remove items and sections, publish, restore versions.
 // Data
-//   Firestore /site/content  { json, version, updatedAt, by }   published content (public read)
+//   Firestore /site/content  { json, version, updatedAt, by }   published content (admins only)
 //   Firestore /history/{id}  same fields                         every published version
-//   Storage   /media/*                                           uploaded photos (public read)
-// Security is enforced by firebase/firestore.rules and firebase/storage.rules, not by this file.
+//   Storage   /media/*                                           uploaded photos (served by download URL)
+// Security is enforced server side by firebase/firestore.rules and firebase/storage.rules (and App
+// Check when configured), not by this file: nothing here is secret.
 import { sanitize, LANGS, PATHS, LANG_TITLE, LANG_LABEL } from './render.mjs';
 
 // ---------- UI text (login dialog is seen by visitors, so it follows the page language) ----------
 const UI = {
   en: {
     login: 'Log in', ownerOnly: 'For the site owner only.', notAdmin: 'This account has no access to the site administration.', logout: 'Log out', close: 'Close', google: 'Continue with Google', or: 'or', email: 'Email',
-    password: 'Password', submit: 'Log in', forgot: 'Forgot password?', resetSent: 'A password reset email has been sent.',
+    password: 'Password', submit: 'Log in',
     notConfigured: 'Login is not available yet. The site owner still needs to connect it (see README, “Admin mode: setup”).', signedIn: 'Signed in as', error: 'Something went wrong. Please try again.',
     errWrong: 'Email or password is not correct.', errPopup: 'The Google window was closed before signing in.',
     // admin
     admin: 'Admin', edit: 'Edit page', stopEdit: 'Stop editing', publish: 'Publish', discard: 'Discard changes',
     history: 'History', settings: 'Settings', saved: 'Draft saved on this device', unsaved: 'Unpublished changes',
-    upToDate: 'Everything is published', publishing: 'Publishing…', published: 'Published. Visitors see the new version now.',
+    upToDate: 'Everything is published', publishing: 'Publishing…', published: 'Published. The website shows it within 30 minutes.',
     publishFail: 'Publishing failed. Are you still signed in as admin?', editingLang: 'Editing the page in',
     otherLangs: 'Switch language to edit its text', confirmDiscard: 'Discard all unpublished changes?',
     yes: 'Yes', no: 'No', restore: 'Restore into editor', restored: 'Version restored into the editor. Publish to make it live.',
@@ -34,12 +35,12 @@ const UI = {
   },
   de: {
     login: 'Anmelden', ownerOnly: 'Nur für die Inhaberin der Website.', notAdmin: 'Dieses Konto hat keinen Zugang zur Verwaltung der Website.', logout: 'Abmelden', close: 'Schließen', google: 'Mit Google fortfahren', or: 'oder', email: 'E-Mail',
-    password: 'Passwort', submit: 'Anmelden', forgot: 'Passwort vergessen?', resetSent: 'Eine E-Mail zum Zurücksetzen wurde gesendet.',
+    password: 'Passwort', submit: 'Anmelden',
     notConfigured: 'Die Anmeldung ist noch nicht verfügbar. Sie muss erst eingerichtet werden (siehe README).', signedIn: 'Angemeldet als', error: 'Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.',
     errWrong: 'E-Mail oder Passwort ist nicht korrekt.', errPopup: 'Das Google-Fenster wurde vor der Anmeldung geschlossen.',
     admin: 'Admin', edit: 'Seite bearbeiten', stopEdit: 'Bearbeiten beenden', publish: 'Veröffentlichen', discard: 'Änderungen verwerfen',
     history: 'Verlauf', settings: 'Einstellungen', saved: 'Entwurf auf diesem Gerät gespeichert', unsaved: 'Unveröffentlichte Änderungen',
-    upToDate: 'Alles ist veröffentlicht', publishing: 'Wird veröffentlicht…', published: 'Veröffentlicht. Besucher sehen jetzt die neue Version.',
+    upToDate: 'Alles ist veröffentlicht', publishing: 'Wird veröffentlicht…', published: 'Veröffentlicht. Die Website zeigt es innerhalb von 30 Minuten.',
     publishFail: 'Veröffentlichen fehlgeschlagen. Sind Sie noch als Admin angemeldet?', editingLang: 'Sie bearbeiten die Seite auf',
     otherLangs: 'Sprache wechseln, um deren Text zu bearbeiten', confirmDiscard: 'Alle unveröffentlichten Änderungen verwerfen?',
     yes: 'Ja', no: 'Nein', restore: 'In den Editor laden', restored: 'Version in den Editor geladen. Veröffentlichen, um sie online zu stellen.',
@@ -51,12 +52,12 @@ const UI = {
   },
   'zh-hant': {
     login: '登入', ownerOnly: '僅供網站管理者使用。', notAdmin: '此帳號沒有網站管理權限。', logout: '登出', close: '關閉', google: '使用 Google 繼續', or: '或', email: '電子郵件',
-    password: '密碼', submit: '登入', forgot: '忘記密碼？', resetSent: '重設密碼的電子郵件已寄出。',
+    password: '密碼', submit: '登入',
     notConfigured: '登入功能尚未開放，網站管理者仍需完成設定（請見 README）。', signedIn: '目前登入：', error: '發生錯誤，請再試一次。',
     errWrong: '電子郵件或密碼不正確。', errPopup: 'Google 視窗在登入前被關閉了。',
     admin: '管理員', edit: '編輯頁面', stopEdit: '結束編輯', publish: '發布', discard: '放棄修改',
     history: '版本紀錄', settings: '設定', saved: '草稿已儲存在此裝置', unsaved: '有尚未發布的修改',
-    upToDate: '所有內容都已發布', publishing: '發布中……', published: '已發布，訪客現在會看到新版本。',
+    upToDate: '所有內容都已發布', publishing: '發布中……', published: '已發布，網站會在 30 分鐘內更新。',
     publishFail: '發布失敗。您是否仍以管理員身分登入？', editingLang: '目前編輯的語言：',
     otherLangs: '切換語言即可編輯該語言的文字', confirmDiscard: '要放棄所有尚未發布的修改嗎？',
     yes: '是', no: '否', restore: '載入到編輯器', restored: '已將此版本載入編輯器，按下發布即可上線。',
@@ -70,13 +71,12 @@ const UI = {
 UI['zh-hans'] = {
   ...UI['zh-hant'],
   login: '登录', ownerOnly: '仅供网站管理者使用。', notAdmin: '此账号没有网站管理权限。', logout: '退出登录', close: '关闭', google: '使用 Google 继续', email: '电子邮箱', password: '密码',
-  submit: '登录', forgot: '忘记密码？',
-  resetSent: '重置密码的邮件已发送。',
+  submit: '登录',
   notConfigured: '登录功能尚未开放，网站管理者仍需完成设置（请见 README）。', signedIn: '当前登录：',
   error: '发生错误，请再试一次。', errWrong: '邮箱或密码不正确。',
   errPopup: 'Google 窗口在登录前被关闭了。', admin: '管理员', edit: '编辑页面', stopEdit: '结束编辑', publish: '发布', discard: '放弃修改',
   history: '版本记录', settings: '设置', saved: '草稿已保存在此设备', unsaved: '有尚未发布的修改', upToDate: '所有内容都已发布',
-  publishing: '发布中……', published: '已发布，访客现在会看到新版本。', publishFail: '发布失败。您是否仍以管理员身份登录？',
+  publishing: '发布中……', published: '已发布，网站会在 30 分钟内更新。', publishFail: '发布失败。您是否仍以管理员身份登录？',
   editingLang: '当前编辑的语言：', otherLangs: '切换语言即可编辑该语言的文字', confirmDiscard: '要放弃所有尚未发布的修改吗？',
   restore: '载入到编辑器', restored: '已将此版本载入编辑器，点击发布即可上线。', noHistory: '目前还没有已发布的版本。',
   uploading: '照片上传中……', uploadFail: '照片无法上传。', remove: '删除', up: '上移', down: '下移', changePhoto: '更换照片',
@@ -130,6 +130,10 @@ async function initFirebase() {
   fb = await import('./vendor/firebase.mjs');
   const c = site.config;
   fbApp = fb.initializeApp({ apiKey: c.apiKey, authDomain: c.authDomain, projectId: c.projectId, storageBucket: c.storageBucket, appId: c.appId });
+  // App Check proves requests come from this website, so the public API key is useless to bots.
+  if (c.appCheckSiteKey && !c.useEmulators) {
+    fb.initializeAppCheck(fbApp, { provider: new fb.ReCaptchaV3Provider(c.appCheckSiteKey), isTokenAutoRefreshEnabled: true });
+  }
   auth = fb.getAuth(fbApp);
   db = fb.getFirestore(fbApp);
   storage = fb.getStorage(fbApp);
@@ -219,26 +223,20 @@ function openLoginDialog() {
     <button type="button" class="btn btn-ghost btn-block adm-google" data-google>
       <svg aria-hidden="true" viewBox="0 0 18 18" width="18" height="18"><path fill="#4285F4" d="M17.6 9.2c0-.6-.1-1.2-.2-1.7H9v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.7-3.9 2.7-6.5z"/><path fill="#34A853" d="M9 18c2.4 0 4.5-.8 6-2.2l-2.9-2.2c-.8.5-1.8.9-3.1.9-2.4 0-4.4-1.6-5.1-3.8H.9v2.3A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.9 10.7a5.4 5.4 0 0 1 0-3.4V5H.9a9 9 0 0 0 0 8z"/><path fill="#EA4335" d="M9 3.6c1.3 0 2.5.5 3.5 1.4l2.6-2.6A9 9 0 0 0 .9 5l3 2.3C4.6 5.2 6.6 3.6 9 3.6z"/></svg>
       ${esc(U.google)}</button>
-    <p class="adm-or"><span>${esc(U.or)}</span></p>
+    ${site.config.allowPasswordLogin ? `<p class="adm-or"><span>${esc(U.or)}</span></p>
     <form class="adm-form" novalidate>
       <label class="adm-field">${esc(U.email)}<input name="email" type="email" autocomplete="email" required></label>
       <label class="adm-field">${esc(U.password)}<input name="password" type="password" autocomplete="current-password" required minlength="6"></label>
-      <p class="adm-error" role="alert"></p>
       <button class="btn btn-block" type="submit">${esc(U.submit)}</button>
-    </form>
-    <div class="adm-links"><button type="button" class="adm-link" data-forgot>${esc(U.forgot)}</button></div>`);
+    </form>` : ''}
+    <p class="adm-error" role="alert"></p>`);
   const err = d.querySelector('.adm-error');
   const form = d.querySelector('form');
   d.querySelector('[data-google]').addEventListener('click', async () => {
     err.className = 'adm-error'; err.textContent = '';
     try { await fb.signInWithPopup(auth, new fb.GoogleAuthProvider()); await afterSignIn(err); } catch (e) { console.warn('Google sign-in:', e.code || e); err.textContent = authError(e); }
   });
-  d.querySelector('[data-forgot]').addEventListener('click', async () => {
-    const email = form.email.value.trim();
-    if (!email) { err.textContent = U.errWrong; form.email.focus(); return; }
-    try { await fb.sendPasswordResetEmail(auth, email); err.className = 'adm-ok'; err.textContent = U.resetSent; } catch (e) { err.textContent = authError(e); }
-  });
-  form.addEventListener('submit', async e => {
+  form?.addEventListener('submit', async e => {
     e.preventDefault();
     err.className = 'adm-error'; err.textContent = '';
     try {
@@ -246,7 +244,7 @@ function openLoginDialog() {
       await afterSignIn(err);
     } catch (e2) { err.textContent = authError(e2); }
   });
-  d.querySelector('input')?.focus();
+  (d.querySelector('input') || d.querySelector('[data-google]')).focus();
 }
 
 // Waits until onAuthStateChanged has decided: admin (close the dialog) or no access (explain).
@@ -326,8 +324,13 @@ function confirmBox(text, onYes) {
 
 // ---------- Draft ----------
 async function loadBase() {
-  base = (await site.fetchLive().catch(() => null)) || site.content || (await site.fetchBuilt());
+  base = (await fetchPublished().catch(() => null)) || site.content || (await site.fetchBuilt());
   return base;
+}
+// Published content, readable by admins only (firestore.rules). Visitors never read Firestore.
+async function fetchPublished() {
+  const snap = await fb.getDoc(fb.doc(db, 'site', 'content'));
+  return snap.exists() ? JSON.parse(snap.data().json) : null;
 }
 async function ensureDraft() {
   if (draft) return draft;

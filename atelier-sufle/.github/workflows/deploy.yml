@@ -1,31 +1,29 @@
-# Builds and publishes the site on GitHub Pages.
-# Runs on every push, every 3 hours (to bake in what was published from the admin mode, so Google
-# indexes it), and on demand (Actions > Build and deploy > Run workflow).
-# Requires: Settings > Pages > Build and deployment > Source: "GitHub Actions".
+# Builds the site and publishes it on Firebase Hosting (works from a private repository).
+# Runs on every push, every 30 minutes (to publish what Suhsuan changed in the admin mode),
+# and on demand (Actions > Build and deploy > Run workflow).
+# Requires (Settings > Secrets and variables > Actions):
+#   secret   FIREBASE_SERVICE_ACCOUNT  service account key (JSON) with "Firebase Hosting Admin"
+#                                      and "Cloud Datastore Viewer" roles
+#   variable FIREBASE_PROJECT_ID       the Firebase project id
 name: Build and deploy
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 */3 * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: deploy
   cancel-in-progress: false
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -37,32 +35,30 @@ jobs:
       - run: npm ci
 
       - name: Pull content published from the admin mode
+        id: pull
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
         run: npm run pull
 
-      - name: Build pages
-        run: npm run build
+      - name: Build pages and the public bundle
+        if: github.event_name != 'schedule' || steps.pull.outputs.changed == 'true'
+        run: npm run build && npm run dist
 
       - name: Keep the pulled content in the repository
+        if: steps.pull.outputs.changed == 'true'
         run: |
-          if [ -n "$(git status --porcelain content index.html de zh-hant zh-hans sitemap.xml)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add content index.html de zh-hant zh-hans sitemap.xml robots.txt
-            git commit -m "Update content published from the admin mode"
-            git push
-          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content index.html de zh-hant zh-hans sitemap.xml robots.txt
+          git commit -m "Update content published from the admin mode"
+          git push
 
-      - name: Collect the site files
-        run: |
-          mkdir -p _site
-          rsync -a --exclude node_modules --exclude .git --exclude .github --exclude _site \
-            --exclude scripts --exclude firebase --exclude 'package*.json' --exclude firebase.json ./ _site/
-
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
+      - name: Publish on Firebase Hosting
+        if: github.event_name != 'schedule' || steps.pull.outputs.changed == 'true'
+        uses: FirebaseExtended/action-hosting-deploy@v0
         with:
-          path: _site
-
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+          channelId: live

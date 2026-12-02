@@ -1,13 +1,17 @@
 rules_version = '2';
 
 // Atelier Suflé photo rules.
-// - Anyone can view uploaded photos (they appear on the public website).
+// - Photos appear on the website through their download URLs (with an unguessable token),
+//   which work without these rules. Nobody can list or browse the folder.
 // - Only admins (same definition as in firestore.rules) can upload: images only, under 8 MB.
 // - Nobody can delete or overwrite from the website; old photos stay available for restored versions.
 service firebase.storage {
   match /b/{bucket}/o {
     match /media/{file} {
-      allow read: if true;
+      allow get: if request.auth != null
+        && request.auth.token.email_verified == true
+        && firestore.exists(/databases/(default)/documents/admins/$(request.auth.token.email.lower()));
+      allow list: if false;
       allow create: if request.auth != null
         && request.auth.token.email_verified == true
         && firestore.exists(/databases/(default)/documents/admins/$(request.auth.token.email.lower()))

@@ -8,5 +8,9 @@ export default {
   projectId: '',
   storageBucket: '',
   appId: '',
+  // reCAPTCHA v3 site key for Firebase App Check (README, "Security"). Public by design.
+  appCheckSiteKey: '',
+  // Local emulator tests only. Email/password sign-in stays disabled in the Firebase project.
+  allowPasswordLogin: false,
   useEmulators: false
 };

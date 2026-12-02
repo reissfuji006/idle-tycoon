@@ -1,8 +1,9 @@
 rules_version = '2';
 
 // Atelier Suflé content rules.
-// - Anyone can read the published site content (the public website needs it).
-// - Only admins can publish or read the version history.
+// - Nothing is public: visitors receive static pages and never read the database.
+// - Only admins can read or publish the content and read the version history.
+// - The deploy workflow reads the content with a service account (server side, outside these rules).
 // - An admin is a signed-in user with a verified email that has a document in /admins/{email}
 //   (create it by hand in the Firebase console; nobody can create it from the website).
 service cloud.firestore {
@@ -21,7 +22,7 @@ service cloud.firestore {
     }
 
     match /site/content {
-      allow read: if true;
+      allow read: if isAdmin();
       allow write: if isAdmin() && validContent();
     }
     match /history/{id} {

@@ -12,10 +12,11 @@ mkdirSync(tmp, { recursive: true });
 writeFileSync(join(tmp, 'firebase.js'), `
 export { initializeApp } from 'firebase/app';
 export { getAuth, connectAuthEmulator, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword,
-  createUserWithEmailAndPassword, sendEmailVerification, sendPasswordResetEmail, signOut, updateProfile } from 'firebase/auth';
+  signOut } from 'firebase/auth';
 export { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, collection, addDoc, getDocs, query, orderBy, limit,
   serverTimestamp } from 'firebase/firestore';
 export { getStorage, connectStorageEmulator, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
+export { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
 `);
 writeFileSync(join(tmp, 't2s.js'), `
 import { Converter } from 'opencc-js/t2cn';
